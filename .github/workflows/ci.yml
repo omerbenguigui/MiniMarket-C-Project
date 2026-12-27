@@ -25,11 +25,25 @@ jobs:
         run: msbuild MiniMarket.sln /p:Configuration=Release /p:Platform=x64 /p:OutDir="$pwd/out/"
       - run: python tests/test_app.py
 
+      - name: Install Studio dependencies
+        run: python -m pip install "cryptography>=46,<51" "pyinstaller>=6.16,<7"
+      - if: runner.os == 'Linux'
+        run: |
+          gcc -std=c11 -Wall -Wextra -Werror -shared -fPIC studio/core.c -o studio/retail.so
+          python studio/test_studio.py
+          node --check studio/app.js
+      - if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+      - if: runner.os == 'Windows'
+        shell: cmd
+        run: studio\build.cmd MiniMarket
+      - if: runner.os == 'Windows'
+        run: Copy-Item studio/dist/MiniMarketStudio.exe out/
       - if: runner.os == 'Windows' && startsWith(github.ref, 'refs/tags/v')
         uses: actions/upload-artifact@v4
         with:
           name: windows
-          path: out/MiniMarket.exe
+          path: out/*.exe
           if-no-files-found: error
   publish:
     if: startsWith(github.ref, 'refs/tags/v') && github.event_name == 'push'
@@ -49,6 +63,14 @@ jobs:
           set -eu
           base="MiniMarket-${GITHUB_REF_NAME#v}-win64"
           printf '@echo off\r\ncd /d "%%~dp0"\r\nMiniMarket.exe --demo\r\npause\r\n' > Demo.cmd
-          zip "$base.zip" MiniMarket.exe README.md Demo.cmd
-          sha256sum MiniMarket.exe "$base.zip" > SHA256SUMS.txt
+          zip "$base.zip" MiniMarket.exe MiniMarketStudio.exe README.md Demo.cmd
+          sha256sum MiniMarket.exe MiniMarketStudio.exe "$base.zip" > SHA256SUMS.txt
           gh release create "$GITHUB_REF_NAME" --verify-tag --title "MiniMarket $GITHUB_REF_NAME" --notes-file docs/release.md MiniMarket.exe "$base.zip" SHA256SUMS.txt
+
+  cloud-status:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install "cryptography>=46,<51"
+      - run: python3 studio/check_cloud.py

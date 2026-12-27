@@ -18,3 +18,11 @@ MiniMarket
 
 !examples/inventory.csv
 !examples/config.txt
+studio/*.so
+studio/*.dll
+studio/*.exp
+studio/*.lib
+studio/*.spec
+studio/dist/
+studio/build/
+!studio/index.html
