@@ -1,14 +1,14 @@
 # MiniMarket 3.2
 
-[Portfolio](https://omer-benguigui.impressiveoak17.chatgpt.site/#minimarket) · [עברית](https://omer-benguigui.impressiveoak17.chatgpt.site/he.html#minimarket) · [Video with captions](https://omer-benguigui.impressiveoak17.chatgpt.site/?tour=minimarket#minimarket) · [LinkedIn](https://www.linkedin.com/in/omer-benguigui-04296835a/)
+[Portfolio](https://omer-benguigui.impressiveoak17.chatgpt.site/#minimarket) · [עברית](https://omer-benguigui.impressiveoak17.chatgpt.site/he.html#minimarket) · [Full video · 2:44](https://omer-benguigui.impressiveoak17.chatgpt.site/minimarket.html) · [Direct MP4](https://raw.githubusercontent.com/omerbenguigui/MiniMarket-C-Project/main/docs/studio-tour.mp4) · [LinkedIn](https://www.linkedin.com/in/omer-benguigui-04296835a/)
 
 Scan a basket, apply promotions, record payment and issue a partial refund. Compare supplier quotes, receive orders, transfer stock and plan for weekday and holiday demand.
 
 **Business Studio** pairs a graphical checkout and inventory interface with the original C pricing engine. Run either Business Studio app independently or open the same local business in both. MiniMarket and Budget Manager share a local SQLite database. To move a business to another computer, create an encrypted backup and restore it manually on the destination.
 
-[Download Windows x64 ZIP](https://github.com/omerbenguigui/MiniMarket-C-Project/releases/download/v3.2.0/MiniMarket-3.2.0-win64.zip) · [Watch Studio · 2:44](https://raw.githubusercontent.com/omerbenguigui/MiniMarket-C-Project/main/docs/studio-tour.mp4) · [Chapters](docs/studio-tour.md) · [Hebrew subtitles](docs/studio-tour.he.srt) · [Setup and backup](studio/README.md)
+[Download Windows x64 ZIP](https://github.com/omerbenguigui/MiniMarket-C-Project/releases/download/v3.2.0/MiniMarket-3.2.0-win64.zip) · [Watch Studio · 2:44](https://omer-benguigui.impressiveoak17.chatgpt.site/minimarket.html) · [Chapters](docs/studio-tour.md) · [Hebrew subtitles](docs/studio-tour.he.srt) · [Setup and backup](studio/README.md)
 
-[![Explore MiniMarket Studio](docs/studio-tour.gif)](https://raw.githubusercontent.com/omerbenguigui/MiniMarket-C-Project/main/docs/studio-tour.mp4)
+[![Full MiniMarket tour · 2:44](https://raw.githubusercontent.com/omerbenguigui/omerbenguigui/main/previews/MiniMarket-C-Project.png?v=full164)](https://omer-benguigui.impressiveoak17.chatgpt.site/minimarket.html)
 
 Extract the entire ZIP and run **MiniMarketStudio.exe**. Leave the terminal open while using the local browser window. Register locally and try the sample business. No cloud account or Python installation is required for offline use.
 
@@ -57,7 +57,7 @@ The original **MiniMarket.exe** and Visual Studio solution use separate files. S
 
 A C11 store simulation for exploring a practical question. How much should you order when products expire before the next delivery?
 
-**[Windows x64 download](https://github.com/omerbenguigui/MiniMarket-C-Project/releases/latest)** · [Visual Studio source](https://github.com/omerbenguigui/MiniMarket-C-Project/archive/refs/heads/main.zip) · [Watch 2:44 with music](https://raw.githubusercontent.com/omerbenguigui/MiniMarket-C-Project/main/docs/walkthrough.mp4) · [Transcript](docs/walkthrough.md) · [Hebrew subtitles](docs/walkthrough.he.srt)
+**[Windows x64 download](https://github.com/omerbenguigui/MiniMarket-C-Project/releases/latest)** · [Visual Studio source](https://github.com/omerbenguigui/MiniMarket-C-Project/archive/refs/heads/main.zip) · [Classic console demo · 2:44 with music](https://raw.githubusercontent.com/omerbenguigui/MiniMarket-C-Project/main/docs/walkthrough.mp4) · [Transcript](docs/walkthrough.md) · [Hebrew subtitles](docs/walkthrough.he.srt)
 
 [![MiniMarket simulation highlights](docs/walkthrough.gif)](https://raw.githubusercontent.com/omerbenguigui/MiniMarket-C-Project/main/docs/walkthrough.mp4)
 
