@@ -1,5 +1,7 @@
 # MiniMarket 3.2
 
+[Portfolio](https://omer-benguigui.impressiveoak17.chatgpt.site/#minimarket) · [עברית](https://omer-benguigui.impressiveoak17.chatgpt.site/he.html#minimarket) · [Video with captions](https://omer-benguigui.impressiveoak17.chatgpt.site/?tour=minimarket#minimarket) · [LinkedIn](https://www.linkedin.com/in/omer-benguigui-04296835a/)
+
 Scan a basket, apply promotions, record payment and issue a partial refund. Compare supplier quotes, receive orders, transfer stock and plan for weekday and holiday demand.
 
 [Download Windows x64 ZIP](https://github.com/omerbenguigui/MiniMarket-C-Project/releases/download/v3.2.0/MiniMarket-3.2.0-win64.zip) · [Watch Studio · 2:44](https://raw.githubusercontent.com/omerbenguigui/MiniMarket-C-Project/main/docs/studio-tour.mp4) · [Chapters](docs/studio-tour.md) · [Hebrew subtitles](docs/studio-tour.he.srt) · [Setup and backup](studio/README.md)
