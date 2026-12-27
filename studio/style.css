@@ -1,12 +1,14 @@
 #changed {
- background:#fff1cc;
- color:#563500;
- border-left:4px solid #dc9423;
- padding:12px 16px;
- margin:0 0 18px;
- border-radius:10px;
+  background: #fff1cc;
+  color: #563500;
+  border-left: 4px solid #dc9423;
+  padding: 12px 16px;
+  margin: 0 0 18px;
+  border-radius: 10px;
 }
-#changed button {margin-left:10px}
+#changed button {
+  margin-left: 10px;
+}
 * {
   box-sizing: border-box;
 }
@@ -669,5 +671,49 @@ input[type="checkbox"] {
   }
   .panel {
     break-inside: avoid;
+  }
+}
+.print-title {
+  display: none;
+}
+.trend-list {
+  margin-top: 1rem;
+}
+.trend-month {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 68px 1fr minmax(76px, auto);
+  gap: 12px;
+  border: none;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  align-items: center;
+}
+.track {
+  background: #edf2ef;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.track span {
+  display: block;
+  height: 10px;
+  background: #168572;
+}
+.track .negative {
+  background: #cc5845;
+}
+@media print {
+  .trend-month {
+    display: grid !important;
+    padding: 4px;
+  }
+  .print-title {
+    display: block;
+    font-size: 16px;
+    font-weight: bold;
+  }
+  #changed,
+  .trend-list + small {
+    display: none !important;
   }
 }

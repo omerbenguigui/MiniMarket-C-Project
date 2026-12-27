@@ -306,6 +306,13 @@ function render() {
     btn("Close Studio", "close") +
     "</aside><main>" +
     top +
+    '<div class="print-title">' +
+    h(S.title) +
+    " · " +
+    h(V === "items" ? branch : month) +
+    " · " +
+    h(V === "reports" ? seriesKey : "") +
+    "</div>" +
     '<div id="changed" role="status" hidden>New activity in this business. ' +
     btn("Review changes", "view", "primary") +
     "</div>" +
@@ -535,6 +542,42 @@ function change(v, base) {
     (base ? " (" + (((v - base) * 100) / Math.abs(base)).toFixed(1) + "%)" : "")
   );
 }
+let seriesKey = "net";
+function trendPanel(series) {
+  const choices = {
+    net: "Profit",
+    income: "Income",
+    cost: "Costs",
+    cash: "Cash flow",
+  };
+  const max = Math.max(1, ...series.map((r) => Math.abs(r[seriesKey])));
+  return panel(
+    "Six-month trend",
+    row(
+      ...Object.entries(choices).map(([key, title]) =>
+        btn(title, "series", seriesKey === key ? "primary" : "", key),
+      ),
+    ) +
+      '<div class="trend-list">' +
+      series
+        .map(
+          (r) =>
+            '<button class="trend-month" data-act="drill" data-arg="' +
+            h(r.period) +
+            '"><span>' +
+            h(r.period) +
+            '</span><span class="track"><span class="' +
+            (r[seriesKey] < 0 ? "negative" : "positive") +
+            '" style="width:' +
+            Math.round((100 * Math.abs(r[seriesKey])) / max) +
+            '%"></span></span><b>' +
+            fmt(r[seriesKey]) +
+            "</b></button>",
+        )
+        .join("") +
+      "</div><small>Bar length shows magnitude. Select a month to review its ledger.</small>",
+  );
+}
 function reports() {
   const m = S.metrics,
     f = m.forecast,
@@ -554,6 +597,7 @@ function reports() {
         fmt(D.ledger.reduce((a, x) => a + x.due, 0)),
       ),
     ) +
+    trendPanel(m.series) +
     panel(
       "Month and year comparison",
       table(
@@ -676,20 +720,22 @@ function items() {
     ) +
     panel(
       "Stock by product",
-      table(
-        "Product|Barcode|Available|Price|Status|Details",
-        Object.entries(D.items).map(([c, i]) => [
-          h(i.name),
-          h(c),
-          stock(c),
-          fmt(i.price),
-          tag(
-            stock(c) ? (stock(c) < 6 ? "Low" : "Available") : "Out",
-            stock(c) < 6,
-          ),
-          owner() ? btn("Pricing", "promo", "", c) : "",
-        ]),
-      ),
+      btn("Inventory CSV", "inventoryCSV") +
+        btn("Print / PDF", "print") +
+        table(
+          "Product|Barcode|Available|Price|Status|Details",
+          Object.entries(D.items).map(([c, i]) => [
+            h(i.name),
+            h(c),
+            stock(c),
+            fmt(i.price),
+            tag(
+              stock(c) ? (stock(c) < 6 ? "Low" : "Available") : "Out",
+              stock(c) < 6,
+            ),
+            owner() ? btn("Pricing", "promo", "", c) : "",
+          ]),
+        ),
     ) +
     panel(
       "Lots in " + h(branch),
@@ -1239,13 +1285,31 @@ function csv() {
       .filter((r) => r.date.startsWith(month))
       .map((r) => [r.date, r.kind, r.name, r.cash / 100, r.net / 100]),
   ];
+  exportRows(rows, "ledger-" + month);
+}
+function inventoryCSV() {
+  exportRows(
+    [
+      ["Branch", "Barcode", "Product", "Available", "Price"],
+      ...Object.entries(D.items).map(([code, item]) => [
+        branch,
+        code,
+        item.name,
+        stock(code),
+        item.price / 100,
+      ]),
+    ],
+    "inventory-" + S.today,
+  );
+}
+function exportRows(rows, filename) {
   const data = rows
     .map((r) =>
       r
         .map(
           (x) =>
             '"' +
-            (typeof x === "string" && /^[=+@-]/.test(x) ? "'" : "") +
+            (typeof x === "string" && /^\s*[=+@-]/.test(x) ? "'" : "") +
             String(x).replaceAll('"', '""') +
             '"',
         )
@@ -1256,7 +1320,7 @@ function csv() {
   a.href = URL.createObjectURL(
     new Blob(["\ufeff" + data], { type: "text/csv" }),
   );
-  a.download = "ledger-" + month + ".csv";
+  a.download = filename + ".csv";
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
@@ -1357,6 +1421,27 @@ document.addEventListener("click", (e) => {
         break;
       case "print":
         window.print();
+        break;
+      case "series":
+        seriesKey = g;
+        render();
+        break;
+      case "drill":
+        {
+          const previous = month;
+          month = g;
+          V = "books";
+          try {
+            await update("view");
+          } catch (error) {
+            month = previous;
+            V = "reports";
+            throw error;
+          }
+        }
+        break;
+      case "inventoryCSV":
+        inventoryCSV();
         break;
       case "csv":
         csv();

@@ -77,3 +77,7 @@ Give Morgan employee access for checkout. Review the activity log to see who cha
 ## 02:24 · Back up securely
 
 Keep businesses separate. Owners can upload an encrypted copy manually. Keep the passphrase to restore on another PC.
+
+## 02:32 · Review inventory
+
+Choose a branch. Download its inventory as CSV or print the report. Review expiring lots before placing an order.
