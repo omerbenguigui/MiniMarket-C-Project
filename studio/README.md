@@ -9,6 +9,17 @@ Run **MiniMarketStudio.exe** from the extracted Windows x64 package. If your bro
 3. Use a separate business for each independent ledger. Branches share a business. Register teammates locally first. An owner can grant Accountant access for finance or Employee access for store operations. Review activity in the audit log.
 4. Both Studio programs share the same local SQLite file at ~/BusinessStudio/business.sqlite. Refresh the other window before editing. Close both apps before copying the entire BusinessStudio directory for an offline backup.
 
+## Two windows, one business
+
+Either Studio executable works on its own. Each includes checkout, inventory and finance. MiniMarket starts owners at Checkout and Budget Manager opens Overview. They share data only when using the same local database and business. A matching business name alone does not link separate records.
+
+1. In MiniMarket, create a sample store once. Open Budget Manager under the same operating system account. Sign into the existing local account and select that store.
+2. Sell an item in MiniMarket. Budget Manager checks for a new local version every five seconds while visible and when it regains focus. This check does not extend the 30-minute idle timeout.
+3. Select **Review changes**. A stale form cannot overwrite a newer version. Copy any unsaved details before refreshing and re-enter them if needed.
+4. In **Ledger & debts**, select the receipt reference on the sale or cost row. The details include related refunds across months. Cash flow tracks the payment less refunds. Gross profit also deducts the cost of goods still sold. Owners and accountants can review this breakdown.
+
+For separate records, create a different business. The change alert only checks this computer. It never uploads to the cloud.
+
 ## Moving to another computer
 
 - On the source computer, open Cloud as the owner. Create a separate email account for the vault with a unique password of at least 12 characters. Confirm the email and return to Studio to sign in.

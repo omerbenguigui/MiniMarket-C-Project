@@ -238,6 +238,16 @@ def execute(db, session, p, today=None):
     user = session.get("user")
     if not user:
         return {}
+    if op == "revision":
+        row = db.execute(
+            "SELECT f.version,r.role FROM roles r JOIN firms f ON f.id=r.firm WHERE r.user=? AND f.id=?",
+            (user, session.get("firm")),
+        ).fetchone()
+        return (
+            dict(user=user, firm=session.get("firm"), version=row[0], role=row[1])
+            if row
+            else {}
+        )
     if op == "cloudLogin" or op == "cloudRegister":
         r = cloud.login(p, op == "cloudRegister")
         if not r.get("access_token"):
@@ -365,6 +375,7 @@ def execute(db, session, p, today=None):
         )
     base.update(firm=firm, version=v, title=meta["name"], role=role)
     if role != "Employee":
+        link_receipts(s)
         base["metrics"] = analytics(s, p.get("monthView") or today[:7], today)
         base["demand"] = predict(s, today)
     if role == "Owner":
@@ -390,6 +401,26 @@ def execute(db, session, p, today=None):
             s["last"] = last
     base["data"] = s
     return base
+
+
+def link_receipts(s):
+    """Enrich the response without rewriting legacy business documents."""
+    sales = {f"{r['branch']} #{r['id']}": r["id"] for r in s["receipts"]}
+    refunds = {f"#{r['receipt']} {r['code']}": r["receipt"] for r in s["returns"]}
+    rows = s["ledger"]
+    for i, row in enumerate(rows):
+        if row["kind"] in ("Sale", "Cost of sales") and row["name"] in sales:
+            row["receipt"] = sales[row["name"]]
+        elif row["kind"] == "Refund" and row["name"] in refunds:
+            row["receipt"] = refunds[row["name"]]
+            if i + 1 < len(rows):
+                following = rows[i + 1]
+                if (
+                    following["kind"] == "Restocked"
+                    and following["date"] == row["date"]
+                    and row["name"] == f"#{row['receipt']} {following['name']}"
+                ):
+                    following["receipt"] = row["receipt"]
 
 
 def public_receipt(r):

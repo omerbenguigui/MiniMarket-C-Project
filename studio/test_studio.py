@@ -41,6 +41,28 @@ class Studio(unittest.TestCase):
         m = self.view["metrics"]["series"][-1]
         self.assertEqual((m["cash"], m["net"]), (1110, 710))
 
+    def test_receipt_history(self):
+        self.item()
+        for _ in range(2):
+            self.go("checkout", cart={"003": 2}, paid="20")
+        data = self.go("return", id=1, code="003", qty=1)
+        rows = [r for r in data["ledger"] if r.get("receipt") == 1]
+        self.assertEqual(
+            [r["kind"] for r in rows], ["Sale", "Cost of sales", "Refund", "Restocked"]
+        )
+        self.assertEqual(sum(r["net"] for r in rows), 355)
+        self.assertEqual(sum(r["cash"] for r in rows), 555)
+
+    def test_revision_scope(self):
+        before = execute(self.db, self.s, {"op": "revision", "firm": 999})
+        self.assertEqual(set(before), {"user", "firm", "role", "version"})
+        self.item()
+        self.assertEqual(
+            execute(self.db, self.s, {"op": "revision"})["version"],
+            before["version"] + 1,
+        )
+        self.assertEqual(execute(self.db, {}, {"op": "revision"}), {})
+
     def test_combo_and_refunds(self):
         self.item()
         self.go("member", name="Pat")

@@ -168,7 +168,12 @@ async function update(op = "view", p = {}) {
     return;
   }
   S = d;
-  if(!d.user){reg=false;month="";basket={};dlg.innerHTML="";}
+  if (!d.user) {
+    reg = false;
+    month = "";
+    basket = {};
+    dlg.innerHTML = "";
+  }
   D = S.data || {};
   if (
     old !== S.firm ||
@@ -301,6 +306,9 @@ function render() {
     btn("Close Studio", "close") +
     "</aside><main>" +
     top +
+    '<div id="changed" role="status" hidden>New activity in this business. ' +
+    btn("Review changes", "view", "primary") +
+    "</div>" +
     view +
     "</main></div>";
   if (V === "pos" && $("#scan")) $("#scan").focus();
@@ -340,10 +348,61 @@ function chart(series) {
     "</div>"
   );
 }
-const ledger = (rows) =>
+let probing = false;
+async function checkRevision() {
+  if (probing || busy || !S.firm || document.hidden) return;
+  const current = S;
+  probing = true;
+  try {
+    const r = await api("revision");
+    if (current !== S || busy) return;
+    if (r.user !== S.user || r.firm !== S.firm || r.role !== S.role) {
+      dlg.close();
+      dlg.innerHTML = "";
+      S = {};
+      D = {};
+      cart = Object.create(null);
+      basket = {};
+      reg = false;
+      month = "";
+      render();
+      notice("Session or access changed. Sign in again.");
+      return;
+    }
+    if (r.version !== S.version && $("#changed")) $("#changed").hidden = false;
+  } catch {
+    /* Keep drafts intact during a temporary connection failure. */
+  } finally {
+    probing = false;
+  }
+}
+setInterval(checkRevision, 5000);
+document.addEventListener("visibilitychange", checkRevision);
+window.addEventListener("focus", checkRevision);
+function trace(id) {
+  const sale = D.receipts.find((r) => r.id === Number(id));
+  const entries = D.ledger.filter((r) => r.receipt === sale.id);
+  const total = (k) => entries.reduce((sum, r) => sum + r[k], 0);
+  modal(
+    "Receipt #" + sale.id + " · Ledger",
+    line(h(sale.branch), h(sale.date)) +
+      line("Sale less refunds", fmt(sale.total - sale.refunded)) +
+      line("Cash flow", fmt(total("cash"))) +
+      line("Gross profit", fmt(total("net"))) +
+      ledger(entries, false) +
+      btn("View receipt", "receipt", "primary", sale.id),
+  );
+}
+const ledger = (rows, links = true) =>
   table(
     "Date|Category|Details|Cash flow|Profit impact",
-    rows.map((r) => [h(r.date), h(r.kind), h(r.name), fmt(r.cash), fmt(r.net)]),
+    rows.map((r) => [
+      h(r.date),
+      h(r.kind),
+      links && r.receipt ? btn(h(r.name), "trace", "", r.receipt) : h(r.name),
+      fmt(r.cash),
+      fmt(r.net),
+    ]),
   );
 function home() {
   const m = S.metrics,
@@ -756,6 +815,7 @@ function customers() {
             fmt(r.refunded),
             row(
               btn("View", "receipt", "", r.id),
+              btn("Ledger", "trace", "", r.id),
               owner() ? btn("Return", "return", "", r.id) : "",
             ),
           ])
@@ -1303,6 +1363,9 @@ document.addEventListener("click", (e) => {
         break;
       case "cloud":
         cloudView();
+        break;
+      case "trace":
+        trace(g);
         break;
       case "receipt":
         receipt(D.receipts[g - 1]);

@@ -36,13 +36,15 @@ def main():
             send("register", user="test", password="ephemeral account")
             d = send("sample")
             assert len(d["data"]["items"]) == 8
-            send(
+            sale = send(
                 "checkout",
                 firm=d["firm"],
                 version=d["version"],
                 cart={"1001": 1},
                 paid="10",
             )
+            assert send("revision")["version"] == d["version"] + 1
+            assert sale["data"]["ledger"][-1]["receipt"] == sale["data"]["receipts"][-1]["id"]
             send("close")
             assert proc.wait(timeout=15) == 0
         finally:

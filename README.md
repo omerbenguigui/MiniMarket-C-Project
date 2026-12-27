@@ -1,14 +1,20 @@
-# MiniMarket 3.0
+# MiniMarket 3.1
 
 Scan a basket, apply promotions, record payment and issue a partial refund. Compare supplier quotes, receive orders, transfer stock and plan for weekday and holiday demand.
 
-[Download Windows x64 ZIP](https://github.com/omerbenguigui/MiniMarket-C-Project/releases/download/v3.0.0/MiniMarket-3.0.0-win64.zip) · [Watch Studio · 2:16](https://raw.githubusercontent.com/omerbenguigui/MiniMarket-C-Project/main/docs/studio-tour.mp4) · [Chapters](docs/studio-tour.md) · [Hebrew subtitles](docs/studio-tour.he.srt) · [Setup and backup](studio/README.md)
+[Download Windows x64 ZIP](https://github.com/omerbenguigui/MiniMarket-C-Project/releases/download/v3.1.0/MiniMarket-3.1.0-win64.zip) · [Watch Studio · 2:32](https://raw.githubusercontent.com/omerbenguigui/MiniMarket-C-Project/main/docs/studio-tour.mp4) · [Chapters](docs/studio-tour.md) · [Hebrew subtitles](docs/studio-tour.he.srt) · [Setup and backup](studio/README.md)
 
 [![Explore MiniMarket Studio](docs/studio-tour.gif)](https://raw.githubusercontent.com/omerbenguigui/MiniMarket-C-Project/main/docs/studio-tour.mp4)
 
 Extract the entire ZIP and run **MiniMarketStudio.exe**. Leave the terminal open while using the local browser window. Register locally and try the sample business. No cloud account or Python installation is required for offline use.
 
 Budget Manager and MiniMarket open different views of the same Studio database under your operating system account. Use the same local login and business in both. Refresh after changes. Each business has its own ledger, inventory, staff permissions and activity log. Cloud backup is optional and manual.
+
+## From receipt to ledger
+
+Run this app alone or open it alongside [the companion app](https://github.com/omerbenguigui/Budget-System). In the sample business, sell an item at Checkout, then open **Sales & loyalty → Ledger** next to the receipt. Review the original sale, cost, refund and value returned to stock together. Select **View receipt** to check the original payment.
+
+When both apps are open, a banner flags new records in the same business. Choose **Review changes** when ready. [Read the two-window guide](studio/README.md#two-windows-one-business).
 
 ## Classic C console
 

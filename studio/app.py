@@ -88,6 +88,9 @@ class Handler(BaseHTTPRequestHandler):
             p = json.loads(self.rfile.read(n))
             if time.monotonic() > EXPIRES:
                 SESSION.clear()
+            if p["op"] == "revision":
+                # Background activity must never extend an idle session.
+                return self.reply(execute(self.server.db, SESSION, p))
             EXPIRES = time.monotonic() + 1800
             if p["op"] == "close":
                 self.reply({})
