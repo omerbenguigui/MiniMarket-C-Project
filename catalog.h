@@ -103,7 +103,7 @@ static int read_input(Shop *s, const char *path, int config) {
   if (!f)
     return errno == ENOENT ? 0 : -1;
   char buf[512];
-  int n = 0, ok = 1;
+  int n = 0, ok = 1, header = !config;
   while (fgets(buf, sizeof buf, f)) {
     n++;
     if (!strchr(buf, '\n') && !feof(f)) {
@@ -111,11 +111,22 @@ static int read_input(Shop *s, const char *path, int config) {
       break;
     }
     char *row = trim(buf);
+    if (n == 1 && !strncmp(row, "\xef\xbb\xbf", 3))
+      row = trim(row + 3);
     if (!*row || *row == '#')
       continue;
-    if (!config && n == 1) {
-      if (!strchr(row, ','))
+    if (header) {
+      // Never silently discard a product when the header is missing.
+      char *comma = strchr(row, ',');
+      if (comma)
+        *comma = 0;
+      char *key = trim(row);
+      if (!comma || strlen(key) != 2 || tolower((unsigned char)key[0]) != 'i' ||
+          tolower((unsigned char)key[1]) != 'd') {
         ok = 0;
+        break;
+      }
+      header = 0;
       continue;
     }
     if (!(config ? parse_config(&s->policy, row) : parse_row(s, row))) {

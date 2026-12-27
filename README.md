@@ -1,4 +1,4 @@
-# MiniMarket 2.0
+# MiniMarket 2.0.1
 
 [![Build and test](https://github.com/omerbenguigui/MiniMarket-C-Project/actions/workflows/ci.yml/badge.svg)](https://github.com/omerbenguigui/MiniMarket-C-Project/actions/workflows/ci.yml)
 
@@ -50,7 +50,7 @@ Smaller orders preserve more fruit but incur more fees. Here the product still l
 
 Copy [inventory.csv](examples/inventory.csv) and [config.txt](examples/config.txt) into the working directory before a new run. They are optional. A saved run takes priority. Reset reloads the inputs and replaces the current journal, so copy important results first.
 
-- Use one header row, unique positive IDs up to 999999 and names up to 63 bytes without commas. Simple unquoted CSV only. Prices and costs support two decimals up to 99999.99. Starting stock can reach 100000 units.
+- Use a header row starting with id, unique positive IDs up to 999999 and names up to 63 bytes without commas. Simple unquoted CSV only. Prices and costs support two decimals up to 99999.99. Starting stock can reach 100000 units.
 - Combine PERISHABLE, ON_SALE and TAX_EXEMPT with a vertical bar, or use a numeric mask from 0 to 7. Shelf life is 1–90 days for perishables and zero otherwise. Original six-column inputs default to seven days for perishables.
 - Use a seed from 1 to 999999999. The days setting is a suggestion. The run limit is 1,095 days and 128 products. Reorder points range from 0 to 10000 and order quantities from 1 to 10000.
 - Keep the working folder consistent. Version 2 uses market.v2 and market.bak with an integrity check and a single-writer lock. Allow about 50 MB for snapshots and extra space for CSV. Native snapshots depend on the build. Keep the original sim_state.bin with the old program. Version 2 leaves that file and the original sim_all.csv untouched.

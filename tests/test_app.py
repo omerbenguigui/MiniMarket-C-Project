@@ -104,6 +104,17 @@ class ConsoleTests(unittest.TestCase):
         self.play("e\n",status=1)
         self.assertFalse((self.path/"market.v2").exists())
 
+    def test_header_required(self):
+        (self.path / "inventory.csv").write_text("1,Milk,1,2,3,0\n2,Tea,1,3,4,0\n")
+        self.play("e\n",status=1)
+        self.assertFalse((self.path/"market.v2").exists())
+
+    def test_utf8_bom_and_comments(self):
+        (self.path / "inventory.csv").write_bytes(
+            b"\xef\xbb\xbf# Export from spreadsheet\r\nID,name,cost,price,stock,flags\r\n1,Tea,2,4,10,0\r\n")
+        out=self.play("5\n")
+        self.assertIn("Tea",out)
+
     def test_invalid_lead(self):
         self.custom("1,Soap,1,2,0,0\n","leadtimemin=8\nleadtimemax=2\n")
         self.play("e\n",status=1)
