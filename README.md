@@ -1,61 +1,71 @@
-# MiniMarket Inventory Simulation
+# MiniMarket 2.0
 
-A console simulation in C that models daily demand, stock shortages and replenishment for a small store. This is a study project focused on data structures, simulation logic and file persistence.
+[![Build and test](https://github.com/omerbenguigui/MiniMarket-C-Project/actions/workflows/ci.yml/badge.svg)](https://github.com/omerbenguigui/MiniMarket-C-Project/actions/workflows/ci.yml)
 
-The central rule is an **(s, Q) inventory policy**: when the inventory position falls to the reorder point `s`, the simulation places an order for a fixed quantity `Q`. Orders arrive after a simulated lead time.
+A C11 store simulation for exploring a practical question. How much should you order when products expire before the next delivery?
 
-## What it does
+**[Windows x64 download](https://github.com/omerbenguigui/MiniMarket-C-Project/releases/latest)** · [Visual Studio source](https://github.com/omerbenguigui/MiniMarket-C-Project/archive/refs/heads/main.zip) · [Watch 2:32 with music](https://raw.githubusercontent.com/omerbenguigui/MiniMarket-C-Project/main/docs/walkthrough.mp4) · [Transcript](docs/walkthrough.md) · [Hebrew subtitles](docs/walkthrough.he.srt)
 
-- Runs one day at a time or a user-selected number of days.
-- Samples product demand with a Poisson distribution and accounts for perishable waste.
-- Tracks purchase orders in a linked list sorted by arrival day.
-- Reports revenue, cost of goods, order costs, profit, fill rate and stockouts.
-- Ranks products by profit and shows outstanding purchase orders.
-- Writes a CSV log and saves binary state so a run can continue after restarting.
+[![MiniMarket simulation highlights](docs/walkthrough.gif)](https://raw.githubusercontent.com/omerbenguigui/MiniMarket-C-Project/main/docs/walkthrough.mp4)
 
-## Build and run
+Download the MP4 to use chapter navigation and optional Hebrew subtitles. Jump to **00:32** for the planner, **01:20** for profitability, **01:36** for a policy comparison and **02:08** for the dashboard.
 
-The current implementation uses Microsoft's C runtime functions, including `scanf_s` and `fopen_s`. Use Windows with Visual Studio or the Visual Studio Build Tools and the **Desktop development with C++** workload.
+## Try the strawberry experiment
 
-From a Developer Command Prompt in the repository directory:
+Extract the Windows ZIP in a writable folder. Start **Demo.cmd** or run `MiniMarket --demo`. Demo mode ignores local inputs and saves. For a persistent experiment run **MiniMarket.exe** normally.
 
-```bat
-cl /W4 /TC Source.c /Fe:minimarket.exe
-minimarket.exe
+1. On day zero press **W** to preview the next week. Watch the projected cost of expired strawberries.
+2. Press **6**, choose **204**, then **F**. Set the minimum fill rate to **90**.
+3. Compare the original plan with the best tested plan. Choose **Y**, then **1** and **30** to run the month.
+4. Open **3** to check the result against the forecast. The table below uses the sample catalog, seed 2026 and unchanged prices.
+
+| Strawberry policy | Sold / requested | Fill | Expired | Order fees | Profit |
+|---|---:|---:|---:|---:|---:|
+| Order 40 at 15 | 54 / 79 | 68.4% | 128 | 75.00 | -2,203.00 |
+| Order 6 at 12 | 76 / 79 | 96.2% | 22 | 240.00 | -72.00 |
+
+Smaller orders preserve more fruit but incur more fees. Here the product still loses money. Try a different seed or price before drawing a broader conclusion.
+
+## Controls
+
+| Key | Action |
+|---|---|
+| 1 / 2 | Run a chosen number of days or advance one day. |
+| 3 / 4 | Rank products by profit or inspect outstanding deliveries in due-date order. |
+| 5 / 6 | Check stock, view lots and expiry, adjust a price, toggle promotion, test a plan or restore the global rule. |
+| 7 / 8 | Set a global policy or simulate an alternative against identical demand. Item overrides keep their own reorder points and quantities. |
+| 9 | Export a searchable offline HTML dashboard with print support and a CSV journal. |
+| A / H / W | Add a product, review 14 days of history or forecast seven days of exceptions. |
+| U / R / E | Undo one saved action, reset with confirmation or exit. A batch counts as one action. |
+
+## How the model works
+
+- At the start of each day, due orders arrive. Customers request units according to a Poisson model. Product type, price and promotion affect the mean. Promotions multiply expected demand by 1.25 before clamping it to 0.2–18 units. Set the selling price separately.
+- Earlier-expiring lots sell first. Unfilled requests are lost. Unsold perishable units expire after sales on their last day. A four-day lot received on day one can sell through day four.
+- At close, if available stock plus pending deliveries is at or below the reorder point, place one fixed-size order. Lead times range from 1 to 30 days. A bounded queue per product keeps pending deliveries sorted. Existing orders retain their original terms.
+- Profit equals revenue less cost of sold units, expired stock at cost and ordering fees. Prices exclude tax. Tax is reported separately. Amounts use integer cents. Fill is sold units divided by requested units, displayed as 100% when demand is zero.
+- The planner tests eight thresholds and ten batch sizes against the current plan for up to 30 days. Among plans meeting the target it favors profit. If none qualify it favors fill, then profit. All candidates replay one deterministic demand path. This is a teaching simulation with no storage charges, customer substitution or supplier capacity limits.
+
+## Custom runs and recovery
+
+Copy [inventory.csv](examples/inventory.csv) and [config.txt](examples/config.txt) into the working directory before a new run. They are optional. A saved run takes priority. Reset reloads the inputs and replaces the current journal, so copy important results first.
+
+- Use one header row, unique positive IDs up to 999999 and names up to 63 bytes without commas. Simple unquoted CSV only. Prices and costs support two decimals up to 99999.99. Starting stock can reach 100000 units.
+- Combine PERISHABLE, ON_SALE and TAX_EXEMPT with a vertical bar, or use a numeric mask from 0 to 7. Shelf life is 1–90 days for perishables and zero otherwise. Original six-column inputs default to seven days for perishables.
+- Use a seed from 1 to 999999999. The days setting is a suggestion. The run limit is 1,095 days and 128 products. Reorder points range from 0 to 10000 and order quantities from 1 to 10000.
+- Keep the working folder consistent. Version 2 uses market.v2 and market.bak with an integrity check and a single-writer lock. Allow about 50 MB for snapshots and extra space for CSV. Native snapshots depend on the build. Keep the original sim_state.bin with the old program. Version 2 leaves that file and the original sim_all.csv untouched.
+- sim_all.v2.csv is rebuilt from saved history. A row records one product on one simulated day. DueDay is zero when no order was placed. Close open spreadsheets and press **9** to retry an export. Demo exports use separate sample filenames.
+
+## Build and test
+
+Open **MiniMarket.sln** in Visual Studio 2022 with Desktop development with C++ installed. Select x64 and press Ctrl+F5. On Linux run these commands from the repository root.
+
+```sh
+gcc -std=c11 -Wall -Wextra -pedantic Source.c -o MiniMarket -lm
+./MiniMarket --demo
+python3 tests/test_app.py
 ```
 
-Alternatively, add `Source.c` to an empty Visual Studio console project and build it as C.
+The [integration tests](tests/test_app.py) check inventory conservation, arrival dates, expiry costs, forecast accuracy, replay after restart, input validation, recovery and exports. Windows tests use the MSBuild output in `out/`. See the [build workflow](.github/workflows/ci.yml).
 
-No input files are required for a first run. The program starts with four demo products and default settings. Select **2** to simulate one day, then **3** to open the reports menu.
-
-## Inputs and generated files
-
-| File | Role |
-| --- | --- |
-| `Source.c` | Simulation, linked-list operations, reports and console menus |
-| `config.txt` | Optional settings such as `reorder_point`, `order_quantity`, `leadtimemin` and `leadtimemax` |
-| `inventory.csv` | Optional product data; the first row is treated as a header |
-| `sim_all.csv` | Generated log of sales, purchase orders and daily totals |
-| `sim_state.bin` | Generated snapshot, loaded automatically on startup |
-
-An optional inventory file uses this column order:
-
-```csv
-id,name,baseCost,price,stock,flags
-101,Milk 1L,6.0,8.0,50,PERISHABLE
-305,Olive Oil,23.0,35.0,15,0
-```
-
-Flags can be `PERISHABLE`, `ON_SALE` or `TAX_EXEMPT`, combined with `|`. Files are read and written relative to the working directory. An existing saved state takes precedence over the initial configuration and inventory.
-
-## Implementation notes
-
-`Product` stores inventory and cumulative metrics. `Config` holds the simulation parameters, and each `PO` node represents an order waiting to arrive. `simulate_day()` processes arrivals, demand, waste and replenishment; report functions aggregate the results.
-
-The model uses simplified assumptions and a time-based random seed, so runs are not reproducible by default. The binary save format is tied to the program's C structures and should be used with the same build. The current source targets the Microsoft C runtime; it is not a portable GCC/Clang build without changes.
-
-## Context
-
-Part of my programming work during my Computer Science studies. The project brings together structs, arrays, dynamic memory, linked lists, sorting and text/binary file I/O.
-
-[More projects](https://github.com/omerbenguigui)
+[More projects by Omer Benguigui](https://github.com/omerbenguigui)

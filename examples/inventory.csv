@@ -1,0 +1,5 @@
+id,name,baseCost,price,stock,flags,life
+101,Milk 1L,6,8,50,PERISHABLE,7
+102,Bread,5,7.50,40,0,0
+204,Strawberries,20,28,20,PERISHABLE,4
+305,Olive Oil,23,35,15,0,0

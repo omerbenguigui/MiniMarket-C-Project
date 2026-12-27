@@ -1,0 +1,9 @@
+# Copy next to the program before starting a new simulation.
+seed=2026
+days=30
+reorder_point=15
+order_quantity=40
+leadtimemin=2
+leadtimemax=4
+ordercostfixed=15.00
+taxrate=0.17
