@@ -22,5 +22,6 @@ API Money portion(Money total, Money start, Money count, Money units) {
   return total * (start + count) / units - total * start / units;
 }
 API Money trend(Money recent, Money prior, Money older) {
-  return (3 * recent + 2 * prior + older + 3) / 6;
+  Money sum = 3 * recent + 2 * prior + older;
+  return (sum + (sum < 0 ? -3 : 3)) / 6;
 }

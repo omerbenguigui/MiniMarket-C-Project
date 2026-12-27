@@ -143,6 +143,7 @@ class Studio(unittest.TestCase):
         self.assertEqual(self.view["metrics"]["forecast"]["cost"], 20000)
         self.assertEqual(self.view["metrics"]["annual"]["net"], -100000)
         self.assertEqual(trend(6, 3, 0), 4)
+        self.assertEqual(trend(-6, -3, 0), -4)
 
     def test_forecast(self):
         self.item()

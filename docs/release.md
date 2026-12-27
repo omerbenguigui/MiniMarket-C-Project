@@ -1,11 +1,7 @@
-## Plan deliveries, compare stock policies and track expiry
+Scan a basket, apply promotions, record payment and issue a partial refund. Compare supplier quotes, receive orders, transfer stock and plan for weekday and holiday demand.
 
-Version 2.0.1 recognizes UTF-8 byte order marks and comments before the inventory header. Missing headers are rejected to avoid dropping the first product.
+Download **MiniMarket-3.0.0-win64.zip**, extract it and start **MiniMarketStudio.exe**. Keep its terminal open. Register a local account and try the sample business. The standalone MiniMarket.exe and Demo.cmd run the classic C console with separate saves.
 
-[Watch the walkthrough](https://raw.githubusercontent.com/omerbenguigui/MiniMarket-C-Project/main/docs/walkthrough.mp4) · [Transcript](https://github.com/omerbenguigui/MiniMarket-C-Project/blob/main/docs/walkthrough.md)
+The Windows builds are unsigned. Check SHA256SUMS.txt before launching. Keep a backup of existing data. Online transfers require a separate verified email account, a manual upload and the encryption passphrase on restore.
 
-**Windows x64** — extract the Windows ZIP in a writable folder. Start Demo.cmd for sample data or run MiniMarket.exe for regular use. The standalone executable is identical to the copy in the ZIP. The binaries are unsigned.
-
-**Visual Studio 2022** — extract Source code (zip) and open MiniMarket.sln with Desktop development with C++ installed.
-
-This version reads the original inventory.csv and config.txt inputs. Keep sim_state.bin for use with the previous program. Version 2 uses separate state and journal files.
+[Watch the 2:16 tour](https://raw.githubusercontent.com/omerbenguigui/MiniMarket-C-Project/main/docs/studio-tour.mp4) · [Setup, security and limitations](https://github.com/omerbenguigui/MiniMarket-C-Project/blob/v3.0.0/studio/README.md)

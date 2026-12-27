@@ -168,6 +168,7 @@ async function update(op = "view", p = {}) {
     return;
   }
   S = d;
+  if(!d.user){reg=false;month="";basket={};dlg.innerHTML="";}
   D = S.data || {};
   if (
     old !== S.firm ||

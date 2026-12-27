@@ -1,4 +1,18 @@
-# MiniMarket 2.0.1
+# MiniMarket 3.0
+
+Scan a basket, apply promotions, record payment and issue a partial refund. Compare supplier quotes, receive orders, transfer stock and plan for weekday and holiday demand.
+
+[Download Windows x64 ZIP](https://github.com/omerbenguigui/MiniMarket-C-Project/releases/download/v3.0.0/MiniMarket-3.0.0-win64.zip) · [Watch Studio · 2:16](https://raw.githubusercontent.com/omerbenguigui/MiniMarket-C-Project/main/docs/studio-tour.mp4) · [Chapters](docs/studio-tour.md) · [Hebrew subtitles](docs/studio-tour.he.srt) · [Setup and backup](studio/README.md)
+
+[![Explore MiniMarket Studio](docs/studio-tour.gif)](https://raw.githubusercontent.com/omerbenguigui/MiniMarket-C-Project/main/docs/studio-tour.mp4)
+
+Extract the entire ZIP and run **MiniMarketStudio.exe**. Leave the terminal open while using the local browser window. Register locally and try the sample business. No cloud account or Python installation is required for offline use.
+
+Budget Manager and MiniMarket open different views of the same Studio database under your operating system account. Use the same local login and business in both. Refresh after changes. Each business has its own ledger, inventory, staff permissions and activity log. Cloud backup is optional and manual.
+
+## Classic C console
+
+The original **MiniMarket.exe** and Visual Studio solution use separate files. Studio does not import those saves. The guide below covers the console edition.
 
 [![Build and test](https://github.com/omerbenguigui/MiniMarket-C-Project/actions/workflows/ci.yml/badge.svg)](https://github.com/omerbenguigui/MiniMarket-C-Project/actions/workflows/ci.yml)
 
