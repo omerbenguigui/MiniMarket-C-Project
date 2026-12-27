@@ -4,6 +4,8 @@
 
 Scan a basket, apply promotions, record payment and issue a partial refund. Compare supplier quotes, receive orders, transfer stock and plan for weekday and holiday demand.
 
+**Business Studio** pairs a graphical checkout and inventory interface with the original C pricing engine. Run either Business Studio app independently or open the same local business in both. MiniMarket and Budget Manager share a local SQLite database. To move a business to another computer, create an encrypted backup and restore it manually on the destination.
+
 [Download Windows x64 ZIP](https://github.com/omerbenguigui/MiniMarket-C-Project/releases/download/v3.2.0/MiniMarket-3.2.0-win64.zip) · [Watch Studio · 2:44](https://raw.githubusercontent.com/omerbenguigui/MiniMarket-C-Project/main/docs/studio-tour.mp4) · [Chapters](docs/studio-tour.md) · [Hebrew subtitles](docs/studio-tour.he.srt) · [Setup and backup](studio/README.md)
 
 [![Explore MiniMarket Studio](docs/studio-tour.gif)](https://raw.githubusercontent.com/omerbenguigui/MiniMarket-C-Project/main/docs/studio-tour.mp4)
