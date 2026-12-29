@@ -1,6 +1,6 @@
 # MiniMarket 3.2
 
-[Portfolio](https://omerbenguigui.github.io/portfolio/#minimarket) · [עברית](https://omerbenguigui.github.io/portfolio/he.html#minimarket) · [Full video · 2:44](https://omerbenguigui.github.io/portfolio/minimarket.html) · [Direct MP4](https://raw.githubusercontent.com/omerbenguigui/MiniMarket-C-Project/main/docs/studio-tour.mp4) · [LinkedIn](https://www.linkedin.com/in/omer-benguigui-04296835a/)
+[Portfolio](https://omerbenguigui.github.io/portfolio/#minimarket) · [עברית](https://omerbenguigui.github.io/portfolio/he.html#minimarket) · [Full video · 2:44](https://omerbenguigui.github.io/portfolio/minimarket.html) · [Direct MP4](https://raw.githubusercontent.com/omerbenguigui/MiniMarket-C-Project/main/docs/studio-tour.mp4) · [LinkedIn](https://www.linkedin.com/in/omer-benguigui/)
 
 Scan a basket, apply promotions, record payment and issue a partial refund. Compare supplier quotes, receive orders, transfer stock and plan for weekday and holiday demand.
 
